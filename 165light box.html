@@ -1,0 +1,168 @@
+<!--  ake bar dekhlena -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>light box</title>
+    <!-- light box css -->
+    <style>
+        #popup{
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.75);
+            position: fixed;
+            top: 0;
+            left: 0;
+            text-align: center;
+            padding: 30px 30px;
+            z-index: 999;
+            display: none;
+        }
+        #leftarrow{
+            position: absolute;
+            top: 50vh;
+            left: 50px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        #rightarrow{
+            position: absolute;
+            top: 50vh;
+            right: 100px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        #mainpopupimage{
+            max-width: 100%;
+            max-height: 80%;
+            width: 70vw;
+            margin: 10vh;
+        }
+        #npop{
+            position: absolute;
+            top: 20px;
+            right: 90px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+  
+    <div style="padding: 100px;">
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nisi animi molestias, maiores earum possimus inventore vel illo doloremque consequatur eum, ratione quis molestiae aliquam veritatis! Vero debitis repudiandae minima enim, veniam deserunt repellendus necessitatibus sint quidem? Cupiditate, quas voluptates quam obcaecati voluptatem quis provident iusto harum laboriosam possimus necessitatibus eveniet ipsam nisi earum non porro animi, neque repellendus mollitia at modi corporis vitae voluptate! Adipisci nisi, tenetur impedit ad, sapiente nesciunt dolore doloribus alias vero, ipsa quisquam natus ratione quo incidunt mollitia neque! Nobis quasi, cumque eos voluptatibus eveniet tenetur veritatis asperiores iusto. Quasi optio assumenda dicta in et dolorem.</p>
+
+        <img class="popup" src="305c2e6212e41bd7d5cc0d4b40e5e545.jpg" alt="">
+
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nisi animi molestias, maiores earum possimus inventore vel illo doloremque consequatur eum, ratione quis molestiae aliquam veritatis! Vero debitis repudiandae minima enim, veniam deserunt repellendus necessitatibus sint quidem? Cupiditate, quas voluptates quam obcaecati voluptatem quis provident iusto harum laboriosam possimus necessitatibus eveniet ipsam nisi earum non porro animi, neque repellendus mollitia at modi corporis vitae voluptate! Adipisci nisi, tenetur impedit ad, sapiente nesciunt dolore doloribus alias vero, ipsa quisquam natus ratione quo incidunt mollitia neque! Nobis quasi, cumque eos voluptatibus eveniet tenetur veritatis asperiores iusto. Quasi optio assumenda dicta in et dolorem.</p>
+
+        <img  class="popup" src="anime-girls-soviet-union-russia-house-anime-irl-hd-wallpaper-preview.jpg" alt="">
+
+        
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nisi animi molestias, maiores earum possimus inventore vel illo doloremque consequatur eum, ratione quis molestiae aliquam veritatis! Vero debitis repudiandae minima enim, veniam deserunt repellendus necessitatibus sint quidem? Cupiditate, quas voluptates quam obcaecati voluptatem quis provident iusto harum laboriosam possimus necessitatibus eveniet ipsam nisi earum non porro animi, neque repellendus mollitia at modi corporis vitae voluptate! Adipisci nisi, tenetur impedit ad, sapiente nesciunt dolore doloribus alias vero, ipsa quisquam natus ratione quo incidunt mollitia neque! Nobis quasi, cumque eos voluptatibus eveniet tenetur veritatis asperiores iusto. Quasi optio assumenda dicta in et dolorem.</p>
+        
+        <img  class="popup" src="D_Rider_Header_Global2x.webp" alt="">
+    </div>
+
+
+    <!-- javascript -->
+
+    <script>
+        //function to include html popup code
+        function includepopuphtml() {
+            // js m html rakte time element m space nahi dete h
+            let html ='<div id="popup"><span id="close" onclick=" closepopup()"><img id="npop" src="close-removebg-preview.png" alt="" style="filter: inve(100%);"></span><img id="leftarrow" src="left-removebg-preview.png" alt="" style="filter: invert(100%);"><img id="rightarrow"  src="right-removebg-preview.png" alt=""style="filter: invert(100%);"><img id="mainpopupimage" src="D_Rider_Header_Global2x.webp" alt=""></div>'
+        
+        let popdiv = document.createElement("div")
+        popdiv.innerHTML=html
+        document.body.insertBefore(popdiv,document.body.firstChild)
+        }
+
+        //function to initlaiz plugin
+        let img;
+        function Imagepopup(traget) {
+            img =document.getElementsByClassName(traget)
+            // console.log(img)
+            //add eventllistner on all selected imges
+            for (let index = 0; index < img.length; index++) {
+                //add pointer
+                img[index].style.cursor = "pointer"
+                //add eventlistner
+                img[index].addEventListener('click',function () {
+                    document.getElementById("mainpopupimage").src = this.src
+                    document.getElementById("popup").style.display ="block"
+                    checkarrow()
+                })
+                
+            }
+            includepopuphtml()
+        }
+        
+        Imagepopup("popup")
+
+        //prev button
+        document.getElementById("leftarrow").addEventListener("click",function () {
+            previmg()   
+        })
+        //next button
+        document.getElementById("rightarrow").addEventListener("click",function () {
+            nextimg()
+        })
+        //close popup
+        function closepopup() {
+            document.getElementById("mainpopupimage").src = ""
+                    document.getElementById("popup").style.display ="none"
+        }
+
+        let current;
+        function getcurrentimage() {
+            for (let index = 0; index < img.length; index++) {
+                if (img[index].src == document.getElementById("mainpopupimage").src ) {
+                    current=index
+                }
+                
+            }
+        }
+        // next img
+        function nextimg() {
+            // alert("next")
+            getcurrentimage()
+            current++
+            document.getElementById("mainpopupimage").src = img[current].src
+            checkarrow()
+
+        }
+        // prev img
+        function previmg() {
+            // alert("per")
+            getcurrentimage()
+            current--
+            document.getElementById("mainpopupimage").src = img[current].src
+            checkarrow()
+        }
+
+        function checkarrow() {
+            getcurrentimage()
+            if (current ==0 ) {
+                document.getElementById("leftarrow").style.display="none"
+                document.getElementById("rightarrow").style.display="block"
+            }
+            else if( current == img.length -1){
+                document.getElementById("rightarrow").style.display="none"
+                document.getElementById("leftarrow").style.display="block"
+            }
+            else{
+                document.getElementById("leftarrow").style.display="block"
+                document.getElementById("rightarrow").style.display="block"
+            }
+        }
+
+
+    </script>
+</body>
+</html>

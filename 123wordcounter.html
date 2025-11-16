@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>word counter</title>
+    <style>
+        body{
+            padding: 0px 100px;
+        }
+        h1{
+            text-align: center;
+            background-color:#0067B0 ;
+            color: white;
+            margin: 0px;
+            padding: 10px;
+        }
+        textarea{
+            width: 99.5%;
+            border-color:#0067B0 ;
+            font-size: 25px;
+        }
+        p{
+            text-align: center;
+            background-color: #0067B0;
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+            margin: 0px;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>word and character counter</h1>
+    <textarea  id="textbox" cols="30" rows="10" placeholder="type of past your text"></textarea>
+    <p>
+        <span id="word">0</span> words and <span id="char">0</span> characters
+    </p>
+    <!-- javascriopt -->
+    <script>
+        let text = document.getElementById("textbox");
+        text.addEventListener("input", function() {
+            let textvalue = this.value;
+            // console.log(textvalue)
+            // console.log(typeof(textvalue))      //   string       //string is also character of array
+            let char = textvalue.length
+            // console.log(char)
+            document.getElementById("char").innerHTML=char
+
+            // for word counter
+            textvalue = textvalue.trim();   //start and end space
+            let words = textvalue.split(" ")     // split   store a value in array
+            let clenlist = words.filter(function (elm) {         //remove extra spaces from middle
+                return elm !="";
+            })
+            // console.log(words)  
+            // console.log(clenlist)
+            document.getElementById("word").innerHTML=clenlist.length
+            
+        })
+
+
+//  The filter() method creates a new array filled with elements that pass a test provided by a function.
+// The filter() method does not execute the function for empty elements.
+// The filter() method does not change the original array.
+    </script>
+</body>
+</html>

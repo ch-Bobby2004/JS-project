@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>image slider</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        .slide-container{
+            position: relative;
+            width: 100%;
+        }
+    .slide img{
+        width: 100%;
+    }
+    .arrow{
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+       
+        background-color: rgba(255, 255, 255, 0.79);
+        padding: 8px 18px;
+        border-radius: 50%;
+        font-size: 25px;
+        font-weight: bold;
+    }
+    .next{
+        right: 10px;
+    }
+    .pre{
+        left: 10px;
+    }
+    .caption{
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        position: absolute;
+        bottom: 0px;
+        width: 100%;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.541);
+        padding: 15px 0px;    
+    }
+    .slide{
+        display: none;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+
+        <div class="slide">
+            <img src="in.webp" alt="">
+            <div class="caption">caption text 1</div>
+        </div>
+        <div class="slide">
+            <img src="0-2836_nature-wallpaper-with-flowers-image-good-morning-photo.jpg" alt="">
+            <div class="caption">caption text 2</div>
+        </div>
+        <div class="slide">
+            <img src="195ccf1c6f16b4353f259502271aad39.jpg" alt="">
+            <div class="caption">caption text 3</div>
+        </div>
+        <div class="slide">
+            <img src="305c2e6212e41bd7d5cc0d4b40e5e545.jpg" alt="">
+            <div class="caption">caption text 4</div>
+        </div>
+
+        <span class="arrow pre" onclick="controller(-1)">&#10094;</span>
+        <span class="arrow next" onclick="controller(+1)">&#10095;</span>
+    </div>
+    
+    <script>
+        let flag = 3;
+        function controller (x) {
+            flag =flag+x
+            slideshow(flag)
+        }
+        
+        //1 step
+        slideshow(flag)
+
+
+        function slideshow(num) {
+            let slides = document.getElementsByClassName("slide")
+            console.log(slides)
+            if (num == slides.length) {  //4
+                flag = 0
+                num = 0
+            }
+            if (num< 0) {
+                flag = slides.length -1
+                num =  slides.length -1
+            }
+            for (let y of slides) {
+                y.style.display = 'none'
+            }
+            slides[num].style.display ='block'
+           
+
+        }
+    </script>
+</body>
+</html>
